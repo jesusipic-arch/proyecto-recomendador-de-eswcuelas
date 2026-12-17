@@ -289,7 +289,7 @@ async function cargarInstituciones() {
     // Solicita datos al servidor.
     const respuesta = await fetch(
       // Continúa la instrucción anterior.
-      "/datos/instituciones_queretaro.json",
+      "./datos/instituciones_queretaro.json",
       // Cierra el bloque o la llamada anterior.
     );
 
