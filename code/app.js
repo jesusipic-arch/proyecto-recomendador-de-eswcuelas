@@ -1352,6 +1352,9 @@ async function ejecutarBusqueda() {
     // Cierra el bloque o la llamada anterior.
   }
 
+  // Actualiza el mapa alternativo cuando Google Maps no está disponible.
+  actualizarMapaAlternativo(coincidencias, textoOriginal);
+
   // Si hay instituciones, centra el mapa en ellas.
   // Si no las hay, intenta localizar el texto como dirección o zona.
   const mapaCentrado =
@@ -1452,6 +1455,53 @@ function mostrarMapaAlternativo() {
 
   if (estadoMapa) {
     estadoMapa.textContent = "Mapa alternativo listo.";
+  }
+}
+
+// Actualiza el mapa alternativo con la búsqueda realizada.
+function actualizarMapaAlternativo(listaInstituciones, textoConsulta) {
+  const contenedor = document.getElementById("mapa");
+  const mapaAlternativo = contenedor
+    ? contenedor.querySelector("iframe")
+    : null;
+
+  if (!mapaAlternativo) {
+    return;
+  }
+
+  let consulta = "20.5888,-100.3899";
+  let acercamiento = 13;
+
+  const institucion = listaInstituciones.find(
+    (elemento) => elemento.ubicacion,
+  );
+
+  if (institucion) {
+    const latitud = Number(institucion.ubicacion.lat);
+    const longitud = Number(institucion.ubicacion.lng);
+
+    if (
+      Number.isFinite(latitud) &&
+      Number.isFinite(longitud)
+    ) {
+      consulta = latitud + "," + longitud;
+      acercamiento = listaInstituciones.length === 1 ? 16 : 14;
+    }
+  } else if (textoConsulta) {
+    consulta = textoConsulta + ", México";
+    acercamiento = 15;
+  }
+
+  mapaAlternativo.src =
+    "https://www.google.com/maps?q=" +
+    encodeURIComponent(consulta) +
+    "&z=" +
+    acercamiento +
+    "&output=embed";
+
+  if (estadoMapa) {
+    estadoMapa.textContent =
+      "Mapa alternativo actualizado.";
   }
 }
 
