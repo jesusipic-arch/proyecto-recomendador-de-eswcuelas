@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <!-- ACLARACION IMPORTANTE: EL DISEÑO FUE HECHO POR UNA IA, PERO CIERTOS 
+        CARACTERES FUERON EDITADOS POR MANO PROPIA -->
+
+    <!-- Configuración general del documento. -->
+
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Buscador de Instituciones Educativas</title>
+
+    <!-- Conecta los estilos CSS. -->
+    <link rel="stylesheet" href="estilos.css" />
+
+    <!-- Carga el código principal de JavaScript. -->
+    <script src="app.js" defer></script>
+
+    <!-- Carga la API de Google Maps. -->
+    <script
+      src="https://maps.googleapis.com/maps/api/js?key=AIzaSyDgB3s4h3l3RKabMKJSVXQmmt1ea9qdFxA&loading=async&callback=inicializarMapa&v=weekly"
+      defer
+    ></script>
+  </head>
+
+  <body>
+
+
+
+    <!-- ================================================== -->
+    <!-- 1. PANEL INICIAL DE AUTORIZACIÓN DE UBICACIÓN      -->
+    <!-- ================================================== -->
+
+    <div
+      id="panel-inicial-ubicacion"
+      class="panel-inicial-ubicacion"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="titulo-inicial"
+    >
+      <div class="contenido-inicial">
+        <h2 id="titulo-inicial">Bienvenido al buscador educativo</h2>
+
+        <p>
+          Para encontrar instituciones educativas cercanas y facilitar la
+          creación de rutas, puedes permitir que la página acceda a tu
+          ubicación.
+        </p>
+
+        <p>
+          Tu navegador te solicitará autorización. También puedes continuar sin
+          compartir tu ubicación.
+        </p>
+
+        <div class="botones-iniciales">
+          <!-- Solicita la ubicación mediante la lógica existente. -->
+          <button id="btnSolicitarUbicacionInicial">Permitir ubicación</button>
+
+          <!-- Cierra el panel sin solicitar ubicación. -->
+          <button id="btnContinuarSinUbicacion">Continuar sin ubicación</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- 2. ENCABEZADO PRINCIPAL                            -->
+    <!-- ================================================== -->
+
+    <h1 class="creadoor"> Angel Maps</h1>
+
+    <div class="encabezado">
+      <h1>Buscador de Instituciones Educativas</h1>
+
+      <p>Encuentra instituciones educativas en todo México.</p>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- 3. CONTENEDOR PRINCIPAL                            -->
+    <!-- ================================================== -->
+
+    <div class="contenedor">
+      <!-- ============================================== -->
+      <!-- 3.1 SECCIÓN DE BÚSQUEDA                       -->
+      <!-- ============================================== -->
+
+      <div class="panel-busqueda">
+        <label for="busqueda"> Nombre de la institución: </label>
+
+        <input
+          type="text"
+          id="busqueda"
+          placeholder="Escribe el nombre de una escuela"
+        />
+
+        <button id="btnBuscar">Buscar</button>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 3.2 SECCIÓN DEL MAPA                           -->
+      <!-- ============================================== -->
+
+      <div class="panel-mapa">
+        <h2>Ubicación de las instituciones</h2>
+
+        <!--
+                Se conserva esta sección oculta porque app.js
+                utiliza sus elementos para solicitar la ubicación.
+                El usuario ya no necesita verla ni pulsar su botón.
+            -->
+
+        <div class="panel-ubicacion" hidden>
+          <h3>Instituciones educativas cerca de mí</h3>
+
+          <p>
+            Permite el acceso a tu ubicación para encontrar escuelas cercanas y
+            visualizar dónde se encuentran.
+          </p>
+
+          <button id="btnMiUbicacion">Permitir acceso a mi ubicación</button>
+
+          <p id="estado-ubicacion" aria-live="polite">
+            Tu ubicación todavía no ha sido solicitada.
+          </p>
+        </div>
+
+        <!-- Aquí se muestra Google Maps. -->
+        <div id="mapa"></div>
+
+        <p id="estado-mapa" aria-live="polite">Preparando mapa...</p>
+      </div>
+
+      <!-- ============================================== -->
+      <!-- 3.3 SECCIÓN DE RESULTADOS                      -->
+      <!-- ============================================== -->
+
+      <div class="panel-resultados">
+        <h2>Resultados de búsqueda</h2>
+
+        <!-- Aquí aparecerán las instituciones encontradas. -->
+        <div id="resultados" class="ins"></div>
+      </div>
+    </div>
+
+    <!-- ================================================== -->
+    <!-- 4. FUNCIONAMIENTO DEL PANEL INICIAL                -->
+    <!-- ================================================== -->
+
+    <script>
+      // ==================================================
+      // 1. OBTENER LOS ELEMENTOS DEL PANEL
+      // ==================================================
+
+      const panelInicial = document.getElementById("panel-inicial-ubicacion");
+
+      const botonPermitir = document.getElementById(
+        "btnSolicitarUbicacionInicial",
+      );
+
+      const botonContinuar = document.getElementById(
+        "btnContinuarSinUbicacion",
+      );
+
+      const botonUbicacionExistente = document.getElementById("btnMiUbicacion");
+
+      // ==================================================
+      // 2. NOMBRE DE LA PREFERENCIA GUARDADA
+      // ==================================================
+
+      const clavePreferencia = "preferenciaUbicacion";
+
+      // ==================================================
+      // 3. CERRAR EL PANEL INICIAL
+      // ==================================================
+
+      function cerrarPanelInicial() {
+        panelInicial.hidden = true;
+      }
+
+      // ==================================================
+      // 4. COMPROBAR LA DECISIÓN DE VISITAS ANTERIORES
+      // ==================================================
+
+      async function comprobarPreferencia() {
+        const preferencia = localStorage.getItem(clavePreferencia);
+
+        // Si anteriormente eligió continuar sin ubicación,
+        // no volvemos a mostrar el panel.
+        if (preferencia === "sin-ubicacion") {
+          cerrarPanelInicial();
+          return;
+        }
+
+        // Si anteriormente quiso permitir la ubicación,
+        // comprobamos el permiso actual del navegador.
+        if (preferencia === "permitir" && navigator.permissions) {
+          try {
+            const permiso = await navigator.permissions.query({
+              name: "geolocation",
+            });
+
+            // Si el navegador conserva el permiso,
+            // ocultamos el panel.
+            if (permiso.state === "granted") {
+              cerrarPanelInicial();
+            }
+          } catch (error) {
+            console.warn("No fue posible comprobar el permiso:", error);
+          }
+        }
+      }
+
+      // ==================================================
+      // 5. BOTÓN PARA PERMITIR LA UBICACIÓN
+      // ==================================================
+
+      botonPermitir.addEventListener("click", function () {
+        // Guardamos la preferencia del visitante.
+        localStorage.setItem(clavePreferencia, "permitir");
+
+        // Ejecutamos la función de ubicación que ya existe.
+        botonUbicacionExistente.click();
+
+        // Cerramos el panel.
+        cerrarPanelInicial();
+      });
+
+      // ==================================================
+      // 6. BOTÓN PARA CONTINUAR SIN UBICACIÓN
+      // ==================================================
+
+      botonContinuar.addEventListener("click", function () {
+        // Guardamos la decisión del visitante.
+        localStorage.setItem(clavePreferencia, "sin-ubicacion");
+
+        // Cerramos el panel.
+        cerrarPanelInicial();
+      });
+
+      // ==================================================
+      // 7. INICIAR LA COMPROBACIÓN
+      // ==================================================
+
+      comprobarPreferencia();
+    </script>
+    
+
+    <div class="op">
+      <p>Hecho por Angel de Jesus Aguilar Perez, es de uso publico y es para apoyar
+        a los estudiantes a encontrar escuelas cercanas a su ubicación
+    </p>
+    </div>
+    
+  </body>
+</html>

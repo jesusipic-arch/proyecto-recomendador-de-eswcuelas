@@ -1,0 +1,379 @@
+/* ACLARACION IMPORTANTE: EL DISEÑO FUE HECHO POR UNA IA, PERO CIERTOS 
+CARACTERES FUERON EDITADOS POR MANO PROPIA COMO: COLORES, FUENTES, ETC..*/
+
+
+/* Estilos exclusivos del panel inicial.*/
+/* Fondo que cubre toda la pantalla. */
+.panel-inicial-ubicacion {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  padding: 20px;
+  background: rgba(15, 23, 42, 0.85);
+}
+
+/* Tarjeta central del panel. */
+.contenido-inicial {
+  width: 100%;
+  max-width: 450px;
+
+  padding: 30px;
+  border-radius: 15px;
+
+  background: white;
+  text-align: center;
+
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+
+/* Título del panel. */
+.contenido-inicial h2 {
+  margin-top: 0;
+  color: #1d4ed8;
+  font-size: 22px;
+}
+
+/* Texto informativo. */
+.contenido-inicial p {
+  color: #374151;
+  line-height: 1.6;
+}
+
+/* Estilo general de los botones. */
+.botones-iniciales button {
+  width: 100%;
+  padding: 13px;
+
+  margin-top: 12px;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: bold;
+
+  cursor: pointer;
+}
+
+/* Botón para permitir la ubicación. */
+#btnSolicitarUbicacionInicial {
+  background: #2563eb;
+  color: white;
+}
+
+#btnSolicitarUbicacionInicial:hover {
+  background: #1d4ed8;
+}
+
+/* Botón para continuar sin ubicación. */
+#btnContinuarSinUbicacion {
+  background: #e5e7eb;
+  color: #1f2937;
+}
+
+#btnContinuarSinUbicacion:hover {
+  background: #d1d5db;
+}
+
+/* Evita mostrar elementos que tengan el atributo hidden. */
+[hidden] {
+  display: none !important;
+}
+
+/* Estilos generales de la página. */
+
+.creadoor {
+  text-align: left;
+  font-size: 50px;
+  color: #070708;
+  margin-top: 15px;
+  margin-bottom: 0px;
+}
+
+/* Configura el comportamiento general de todos los elementos. */
+* {
+  box-sizing: border-box;
+  /* Incluye el relleno y el borde en las dimensiones. */
+}
+
+/* Establece el diseño general de la página. */
+body {
+  margin: 0;
+  /* Elimina los márgenes predeterminados. */
+  font-family: Arial, sans-serif;
+  /* Define la tipografía. */
+  background: #d8bc61;
+  /* Establece el fondo general. */
+  color: #243044;
+  /* Define el color principal del texto. */
+}
+
+/* Diseña el encabezado principal. */
+.encabezado {
+  background: #1e3557;
+  /* Establece el fondo azul oscuro. */
+  color: white;
+  /* Cambia el texto a blanco. */
+  text-align: center;
+  /* Centra el contenido. */
+  padding: 25px;
+  /* Añade espacio interior. */
+}
+
+/* Limita el ancho del contenido principal. */
+.contenedor {
+  width: 92%;
+  /* Ocupa el 92 por ciento del ancho disponible. */
+  max-width: 1200px;
+  /* Evita que sea demasiado ancho. */
+  margin: 25px auto;
+  /* Centra el contenedor horizontalmente. */
+}
+
+/* Diseña los paneles de la página. */
+.panel-busqueda,
+.panel-mapa,
+.panel-resultados {
+  background: rgb(106, 177, 231);
+  /* Establece un fondo blanco. */
+  padding: 20px;
+  /* Añade espacio interior. */
+  margin-bottom: 20px;
+  /* Separa los paneles. */
+  border-radius: 12px;
+  /* Redondea las esquinas. */
+  border-color: rgb(186, 218, 119);
+  border-width: 2px;
+  border-style: solid;
+}
+
+/* Diseño de lista de instituciones encontradas. */
+.ins {
+  background: rgb(221, 178, 48);
+  /* Establece un fondo blanco. */
+  padding: 15px;
+  /* Añade espacio interior. */
+  margin-top: 10px;
+  /* Separa las tarjetas. */
+  border: 1px solid #81b07b;
+  /* Dibuja un borde ligero. */
+  border-radius: 8px;
+  /* Redondea las esquinas. */
+}
+
+/* Organiza el campo de búsqueda. */
+.panel-busqueda {
+  display: flex;
+  /* Coloca los elementos en una fila. */
+  flex-wrap: wrap;
+  /* Permite saltar de línea en pantallas pequeñas. */
+  align-items: center;
+  /* Alinea los elementos verticalmente. */
+  gap: 12px;
+  /* Separa los elementos. */
+}
+
+/* Estiliza el campo de texto. */
+#busqueda {
+  flex: 1;
+  /* Permite que el campo ocupe el espacio disponible. */
+  min-width: 180px;
+  /* Establece un ancho mínimo. */
+  padding: 12px;
+  /* Añade espacio interior. */
+  border: 1px solid #edf192;
+  /* Dibuja un borde gris. */
+  border-radius: 7px;
+  /* Redondea las esquinas. */
+}
+
+/* Estiliza el botón de búsqueda. */
+#btnBuscar {
+  padding: 12px 20px;
+  /* Define el espacio interior del botón. */
+  border: none;
+  /* Elimina el borde. */
+  border-radius: 7px;
+  /* Redondea las esquinas. */
+  background: #3478f6;
+  /* Establece el fondo azul. */
+  color: white;
+  /* Establece el texto blanco. */
+  cursor: pointer;
+  /* Muestra el cursor de selección. */
+}
+
+/* Cambia el color al pasar el cursor sobre el botón. */
+#btnBuscar:hover {
+  background: #245ac0;
+  /* Oscurece el fondo durante el hover. */
+}
+
+/* Define las dimensiones del mapa. */
+#mapa {
+  width: 100%;
+  /* Ocupa todo el ancho del panel. */
+  height: 520px;
+  /* Establece la altura del mapa. */
+  border-radius: 10px;
+  /* Redondea las esquinas del mapa. */
+}
+
+/* Estiliza cada institución de la lista. */
+.institucion {
+  padding: 15px;
+  /* Añade espacio interior. */
+  margin-top: 10px;
+  /* Separa las tarjetas. */
+  border: 1px solid #dce2eb;
+  /* Dibuja un borde ligero. */
+  border-radius: 8px;
+  /* Redondea las esquinas. */
+}
+
+/* Adapta el mapa a pantallas pequeñas. */
+@media (max-width: 600px) {
+  #mapa {
+    height: 380px;
+    /* Reduce la altura del mapa en celulares. */
+  }
+}
+
+/* Resultados de instituciones cercanas */
+#panel-resultados > div {
+  background-color: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  padding: 15px;
+  margin: 12px 0;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+#panel-resultados > div h3 {
+  margin-top: 0;
+  color: #1d4ed8;
+}
+
+#panel-resultados > div h4 {
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+#panel-resultados > div p {
+  margin: 6px 0;
+  line-height: 1.5;
+}
+
+/* Carrusel de instituciones cercanas */
+#panel-resultados {
+  width: 100%;
+  overflow: hidden;
+}
+
+.contenedor-carrusel {
+  position: relative;
+  width: 100%;
+  margin-top: 15px;
+}
+
+.carrusel-instituciones {
+  display: flex;
+  gap: 15px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 10px 5px 20px;
+  scrollbar-width: thin;
+}
+
+.tarjeta-institucion {
+  flex: 0 0 85%;
+  max-width: 350px;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+  scroll-snap-align: start;
+}
+
+.tarjeta-institucion h3 {
+  color: #1d4ed8;
+  margin-top: 0;
+}
+
+.tarjeta-institucion h4 {
+  margin-bottom: 8px;
+  color: #374151;
+}
+
+.tarjeta-institucion p {
+  line-height: 1.5;
+  margin: 7px 0;
+}
+
+.controles-carrusel {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin: 10px 0;
+}
+
+.controles-carrusel button {
+  background: #2563eb;
+  color: rgb(255, 255, 255);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 18px;
+  cursor: pointer;
+  font-size: 16px;
+}
+
+.controles-carrusel button:hover {
+  background: #1d4ed8;
+}
+
+.controles-carrusel button:disabled {
+  background: #9ca3af;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .tarjeta-institucion {
+    flex-basis: 90%;
+  }
+}
+
+.tarjeta-institucion button {
+  display: block;
+  width: 100%;
+  margin-top: 15px;
+  padding: 12px;
+  background-color: #2563eb;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tarjeta-institucion button:hover {
+  background-color: #1d4ed8;
+}
+
+/*creditos*/
+.op {
+  text-align: left;
+  padding: 50px;
+  font-size: 15px;
+  color: #070708;
+  margin-top: 15px;
+  margin-bottom: 0px;
+}
