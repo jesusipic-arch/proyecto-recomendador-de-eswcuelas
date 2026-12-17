@@ -1345,8 +1345,13 @@ async function ejecutarBusqueda() {
     // Cierra el bloque o la llamada anterior.
   }
 
+  const contenedorMapa = document.getElementById("mapa");
+  const usaMapaAlternativo =
+    contenedorMapa &&
+    contenedorMapa.querySelector("iframe");
+
   // Comprueba una condición antes de continuar.
-  if (actualizarMarcadores) {
+  if (!usaMapaAlternativo && actualizarMarcadores) {
     // Completa la llamada a la función.
     actualizarMarcadores(coincidencias);
     // Cierra el bloque o la llamada anterior.
@@ -1358,14 +1363,14 @@ async function ejecutarBusqueda() {
   // Si hay instituciones, centra el mapa en ellas.
   // Si no las hay, intenta localizar el texto como dirección o zona.
   const mapaCentrado =
-    coincidencias.length > 0
+    !usaMapaAlternativo && coincidencias.length > 0
       ? // Centra el mapa en las instituciones seleccionadas.
         centrarMapaEnInstituciones(coincidencias)
       : // Continúa la instrucción anterior.
         false;
 
   // Comprueba una condición antes de continuar.
-  if (texto && !mapaCentrado) {
+  if (!usaMapaAlternativo && texto && !mapaCentrado) {
     // Declara una variable para guardar el valor.
     const zonaEncontrada =
       // Intenta localizar la zona mediante Google.
